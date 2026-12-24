@@ -88,4 +88,4 @@ The tests cover valid submission, Pending initialization, missing and blank fiel
 
 ## Publication Status
 
-**BLOCKED_PENDING_ARCHITECTURE_APPROVAL** — The repository artifact is ready for PR preparation, but `output/design-review.md` records that human approval of the architecture was not granted. No PR is published until this blocking lifecycle prerequisite is resolved.
+**READY_FOR_APPROVAL** — Architecture approval and Pull Request publication approval have been granted. No PR existed before publication preparation. This status was superseded once GitHub confirmed creation of the Pull Request.
