@@ -8,25 +8,19 @@ The implementation provides authenticated leave-request submission and employee-
 
 Authentication is limited to exactly two in-memory identities configured through environment variables. PostgreSQL configuration is also environment-based.
 
-## 2. Changes
+## 2. Changes Made
 
 - Added leave-request submission and own-request listing flows.
-- Added server-side validation for:
-  - required start date;
-  - required end date;
-  - non-blank reason;
-  - dates that are not in the past;
-  - end date not before start date;
-  - malformed date input.
+- Added server-side validation for required dates and reason, past dates, end-before-start dates, and malformed date input.
 - Added authentication-derived employee ownership and repository-scoped listing by authenticated username.
 - Added Spring Security configuration for exactly two environment-configured employee identities.
 - Added controlled validation and persistence-failure responses that do not expose sensitive exception content.
 - Added login, logout, submission, listing, and status-display UI templates.
 - Added PostgreSQL schema constraints and JPA entity rules for required values and immutable submitted fields.
 - Added no registration, edit, cancel, approval, status-transition, leave-balance, notification, reporting, or administrative functionality.
-- Added/updated documentation, including `CHANGELOG.md` and this PR description.
+- Added or updated documentation, including `CHANGELOG.md` and this PR description.
 
-## 3. Testing
+## 3. Test Evidence
 
 ### Verification Status
 
@@ -54,7 +48,7 @@ Surefire reports confirm the test result:
 
 The tests cover valid submission, Pending initialization, missing and blank fields, past dates, end-before-start dates, malformed dates, authentication guards, Employee A/B repository and listing privacy, and generic persistence-failure handling.
 
-### Known Limitations
+## 4. Known Limitations
 
 - Live PostgreSQL was not started or contacted; JPA/schema constraint behavior against PostgreSQL is not deployment-grade confirmed.
 - A live running application, real login sessions, browser submission/viewing, and live two-employee end-to-end verification were not executed.
@@ -64,42 +58,34 @@ The tests cover valid submission, Pending initialization, missing and blank fiel
 - No direct database immutability test or live HTTP 404/405 edit/cancel test was executed.
 - No network-based dependency/CVE scan was executed.
 
-## 4. Related Documentation
-
-- `input/user_story.md`
-- `output/requirements.md`
-- `output/architecture.md`
-- `output/design-review.md`
-- `output/impl-plan.md`
-- `output/implementation-summary.md`
-- `output/code-review.md`
-- `output/verification-report.md`
-- `README.md`
-- `CHANGELOG.md`
-
 ## 5. Reviewer Checklist
 
-- [ ] Confirm the implementation matches the approved requirements and stated scope.
-- [ ] Confirm submission derives ownership only from the authenticated employee identity.
-- [ ] Confirm Employee A cannot view or distinguish Employee B's leave requests.
-- [ ] Confirm unauthenticated submission and listing are rejected.
-- [ ] Confirm required fields, date rules, and controlled validation behavior are correct.
-- [ ] Confirm only `PENDING`, `APPROVED`, and `REJECTED` status values are supported.
-- [ ] Confirm no employee edit or cancel route or operation exists.
-- [ ] Confirm no registration, approval workflow, status-transition authority, or out-of-scope feature was added.
-- [ ] Confirm persistence failures and validation errors do not expose sensitive exception details or secrets.
-- [ ] Confirm environment variables are documented and no real credentials are committed.
-- [ ] Review the 22-test `mvn test` result and 22/22 pass count.
-- [ ] Review the successful `mvn compile` evidence.
+- [ ] Requirements are satisfied.
+- [ ] Architecture is followed.
+- [ ] Business logic is correct.
+- [ ] Submission derives ownership only from the authenticated employee identity.
+- [ ] Employee A cannot view or distinguish Employee B's leave requests.
+- [ ] Unauthenticated submission and listing are rejected.
+- [ ] Required fields, date rules, and controlled validation behavior are correct.
+- [ ] Only `PENDING`, `APPROVED`, and `REJECTED` status values are supported.
+- [ ] Security controls are appropriate.
+- [ ] Input validation is implemented.
+- [ ] Error handling is appropriate.
+- [ ] No employee edit or cancel route or operation exists.
+- [ ] Unit tests are included.
+- [ ] Integration tests are included where required.
+- [ ] Negative scenarios are covered.
+- [ ] Documentation is updated.
+- [ ] No secrets are exposed.
+- [ ] Known limitations are documented.
 - [ ] Decide whether live PostgreSQL and live end-to-end verification are required before deployment approval.
 
-## Branches
+## Pull Request Metadata
 
-- Source branch: `TBD`
-- Target branch: `TBD`
-
-The workspace is not a Git repository, so branch names and Git metadata cannot be determined.
+- **Source branch:** `feature/employee-leave-management-pr`
+- **Target branch:** `master`
+- **Target repository:** `Prasan19/GHCP_Capstone`
 
 ## Publication Status
 
-This description is documentation only. No commit, push, pull request creation, merge, or publication was performed.
+**BLOCKED_PENDING_ARCHITECTURE_APPROVAL** — The repository artifact is ready for PR preparation, but `output/design-review.md` records that human approval of the architecture was not granted. No PR is published until this blocking lifecycle prerequisite is resolved.
