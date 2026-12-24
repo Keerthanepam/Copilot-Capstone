@@ -88,4 +88,4 @@ The tests cover valid submission, Pending initialization, missing and blank fiel
 
 ## Publication Status
 
-**READY_FOR_APPROVAL** — Architecture approval and Pull Request publication approval have been granted. No PR existed before publication preparation. This status was superseded once GitHub confirmed creation of the Pull Request.
+**FAILED** — No existing open PR was found and all publication prerequisites were satisfied. Publication failed because the authenticated account lacks write access to `Prasan19/GHCP_Capstone` and GitHub cannot resolve the source repository as an upstream fork. No Pull Request URL or number was returned.

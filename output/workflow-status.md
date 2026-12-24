@@ -11,12 +11,12 @@
 | 5. Implementation | implementation | COMPLETED | Authorized | Implementation summary available; implementation is on branch `feature/employee-leave-management-pr` |
 | 6. Code Review | code-review | COMPLETED | Ready for verification; no unresolved Critical or Major findings | `output/code-review.md` |
 | 7. Verification | verification | COMPLETED | VERIFIED_WITH_LIMITATIONS | `output/verification-report.md` |
-| 8. Pull Request Creation | pr | IN_PROGRESS | PR publication explicitly approved | Preparing source branch and PR for `Prasan19/GHCP_Capstone` |
+| 8. Pull Request Creation | pr | BLOCKED | Architecture and PR publication approved | No open PR found; publication blocked by repository permissions/topology |
 
 ## Current State
 
 - **Current Stage:** 8 — Pull Request Creation
-- **Status:** PR_PUBLICATION_IN_PROGRESS
+- **Status:** BLOCKED
 - **Source branch:** `feature/employee-leave-management-pr`
 - **Origin remote:** `https://github.com/Keerthanepam/Copilot-Capstone.git`
 - **Target repository:** `Prasan19/GHCP_Capstone`
@@ -24,13 +24,16 @@
 - **Architecture approval:** Granted
 - **PR publication approval:** Granted
 - **Existing open PR:** None found for source branch `feature/employee-leave-management-pr` and target branch `master`
-- **Pull Request:** Pending publication
+- **Pull Request:** Not created
 
 ## Blocking Conditions
 
-- None identified for PR preparation and publication.
-- Known verification limitations remain documented in `output/verification-report.md` and `output/pr-description.md`; these are not unresolved Stage 8 blockers.
+- Direct push to `Prasan19/GHCP_Capstone` returned HTTP 403; authenticated account `Keerthanepam` does not have upstream write permission.
+- `Keerthanepam/Copilot-Capstone` is not a GitHub fork of `Prasan19/GHCP_Capstone`, so GitHub could not resolve a valid cross-fork PR head.
+- GitHub returned `No commits between Prasan19:master and Keerthanepam:feature/employee-leave-management-pr` / unresolved head SHA in cross-repository PR creation.
+- Known verification limitations remain documented; they are not the reason publication failed.
 
 ## Pending Action
 
-- Push the final source branch to `upstream/feature/employee-leave-management-pr` and create the approved Pull Request to `master` on `Prasan19/GHCP_Capstone`.
+- Grant `Keerthanepam` write access to `Prasan19/GHCP_Capstone`, or add `Keerthanepam/Copilot-Capstone` as an authorized fork of the upstream repository.
+- After repository access/topology is corrected, push the source branch to an upstream-readable branch and retry PR creation.
