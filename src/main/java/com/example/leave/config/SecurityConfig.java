@@ -42,6 +42,7 @@ public class SecurityConfig {
                 .roles("EMPLOYEE")
                 .build();
         return new InMemoryUserDetailsManager(employeeOne, employeeTwo);
+        
     }
 
     @Bean
@@ -54,5 +55,7 @@ public class SecurityConfig {
                         .permitAll()
                         .defaultSuccessUrl("/", true));
         return http.build();
+
     }
+
 }
