@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+# automated-documentation
+Automated Documentation Sync using GitHub Copilot Agentic SDLC
+=======
 # Employee Leave Management
 
 Beginner-friendly Spring Boot scaffold for an employee leave management application.
@@ -29,3 +33,4 @@ A placeholder configuration example is available in `.env.example`. Do not commi
 ```shell
 mvn spring-boot:run
 ```
+>>>>>>> origin/master
